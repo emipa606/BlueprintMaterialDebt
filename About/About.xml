@@ -55,6 +55,9 @@
     <v1.7>
       <li>
         <packageId>worldleader.hugslib</packageId>
+        <alternativePackageIds>
+          <li>UnlimitedHugs.HugsLib</li>
+        </alternativePackageIds>
         <displayName>HugsLib - 1.7 Waylith Fix (Continued)</displayName>
         <steamWorkshopUrl>https://steamcommunity.com/sharedfiles/filedetails/?id=3844683842</steamWorkshopUrl>
       </li>
@@ -114,6 +117,7 @@ May exhibit strange behavior if other mods change the value of ThingDef.resource
     </v1.6>
     <v1.7>
       <li>worldleader.hugslib</li>
+      <li>UnlimitedHugs.HugsLib</li>
     </v1.7>
   </loadAfterByVersion>
 </ModMetaData>
