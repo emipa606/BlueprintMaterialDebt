@@ -1,27 +1,35 @@
-﻿using HugsLib;
-using HugsLib.Settings;
+﻿using System.Reflection;
+using HarmonyLib;
 using UnityEngine;
 using Verse;
 
 namespace BlueprintMaterialDebt;
 
-[StaticConstructorOnStartup]
-public class BlueprintMaterialDebt : ModBase
+public class BlueprintMaterialDebt : Mod
 {
     public static bool SubtractResources = true;
 
-    internal static readonly Texture2D ToggleIcon = ContentFinder<Texture2D>.Get("BlueprintMaterialDebtOverlayIcon");
+    public static BlueprintMaterialSettings Settings;
 
-    internal static SettingHandle<bool> IncludeForbidden;
-    public override string ModIdentifier => "me.lubar.BlueprintMaterialDebt";
-
-    public override void DefsLoaded()
+    public BlueprintMaterialDebt(ModContentPack content) : base(content) 
     {
-        IncludeForbidden = Settings.GetHandle(
-            "includeForbidden",
-            "BlueprintMaterialDebt_includeForbidden_title".Translate(),
-            "BlueprintMaterialDebt_includeForbidden_desc".Translate(),
-            true
-        );
+        Settings = GetSettings<BlueprintMaterialSettings>();
+        new Harmony("me.lubar.BlueprintMaterialDebt").PatchAll(Assembly.GetExecutingAssembly());
     }
+    
+    public override void DoSettingsWindowContents(Rect inRect) 
+    {
+        base.DoSettingsWindowContents(inRect);
+        Listing_Standard listingStandard = new Listing_Standard();
+        listingStandard.Begin(inRect);
+        listingStandard.CheckboxLabeled("BlueprintMaterialDebt_includeForbidden_title".Translate(), ref Settings.IncludeForbidden,
+            "BlueprintMaterialDebt_includeForbidden_desc".Translate());
+        listingStandard.End();
+    }
+
+    public override string SettingsCategory() 
+    {
+        return "Blueprint Material Debt";
+    }
+
 }

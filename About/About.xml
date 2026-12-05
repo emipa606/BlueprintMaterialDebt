@@ -53,11 +53,6 @@
       </li>
     </v1.6>
     <v1.7>
-      <li>
-        <packageId>worldleader.hugslib</packageId>
-        <displayName>HugsLib - 1.7 Waylith Fix (Continued)</displayName>
-        <steamWorkshopUrl>https://steamcommunity.com/sharedfiles/filedetails/?id=3844683842</steamWorkshopUrl>
-      </li>
     </v1.7>
   </modDependenciesByVersion>
   <loadAfter>

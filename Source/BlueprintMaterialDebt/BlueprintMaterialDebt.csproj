@@ -17,10 +17,5 @@
       <Version>3.0.0-rc.7</Version>
       <ExcludeAssets>runtime</ExcludeAssets>
     </PackageReference>
-	  <Reference Include="HugsLib">
-		  <HintPath>..\..\..\..\..\..\workshop\content\294100\3844683842\v1.7\Assemblies\HugsLib.dll</HintPath>
-		  <CopyLocal>False</CopyLocal>
-		  <Private>false</Private>
-	  </Reference>
   </ItemGroup>
 <Target Name="KillRimWorld" BeforeTargets="Clean;Build"><Exec Command="taskkill.exe /F /IM RimWorld.exe /T &gt;nul 2&gt;&amp;1" IgnoreExitCode="true" /></Target></Project>
