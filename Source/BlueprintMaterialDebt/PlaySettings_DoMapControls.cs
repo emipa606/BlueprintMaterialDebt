@@ -9,7 +9,6 @@ internal static class PlaySettings_DoMapControls
 {
     public static void Postfix(WidgetRow row)
     {
-
         if (row == null || Graphics.ToggleIcon == null)
         {
             return;
